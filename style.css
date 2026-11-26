@@ -1,174 +1,700 @@
-:root {
-      --bg: #0b1220;
-      --surface: #121d30;
-      --border: #263449;
-      --text: #f1f5f9;
-      --muted: #a6b5c8;
-      --accent: #7dd3fc;
-      --max: 1060px;
-    }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.7 system-ui, -apple-system,
-            BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-    }
-    .container {
-      width: min(100% - 40px, var(--max));
-      margin: auto;
-    }
-    header {
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .brand { font-weight: 750; color: var(--text); }
-    nav { display: flex; flex-wrap: wrap; gap: 22px; }
-    nav a { color: var(--muted); font-size: .9rem; }
-    nav a:hover { color: var(--text); }
-    .hero { padding: 100px 0 90px; max-width: 790px; }
-    .eyebrow {
-      color: var(--accent);
-      font-size: .78rem;
-      font-weight: 750;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-    h1, h2, h3 { line-height: 1.2; }
-    h1 {
-      font-size: clamp(2.5rem, 6vw, 4.4rem);
-      letter-spacing: -.045em;
-      margin: 18px 0 22px;
-    }
-    h2 {
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      letter-spacing: -.025em;
-      margin: 0 0 14px;
-    }
-    h3 { font-size: 1.15rem; margin: 0 0 12px; }
-    p { margin: 0 0 16px; }
-    .lead { font-size: 1.13rem; color: var(--muted); }
-    .muted { color: var(--muted); }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-    .button {
-      display: inline-block;
-      padding: 11px 19px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      font-weight: 650;
-      font-size: .9rem;
-    }
-    .button.primary {
-      background: var(--accent);
-      color: #082033;
-      border-color: var(--accent);
-    }
-    .button:hover {
-      text-decoration: none;
-      filter: brightness(1.1);
-    }
-    section { padding: 65px 0; border-top: 1px solid var(--border); }
-    .section-intro {
-      color: var(--muted);
-      max-width: 720px;
-      margin-bottom: 30px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 26px;
-      min-width: 0;
-    }
-    .card p { color: var(--muted); font-size: .95rem; }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .tag {
-      display: inline-block;
-      padding: 3px 10px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      color: var(--muted);
-      font-size: .75rem;
-      margin: 0 5px 7px 0;
-    }
-    .pr-list { list-style: none; padding: 0; margin: 20px 0 0; }
-    .pr-list li {
-      padding: 12px 0;
-      border-top: 1px solid var(--border);
-    }
-    .pr-list a { font-weight: 600; }
-    .pr-list small { display: block; color: var(--muted); }
-    .project-links { margin-top: 20px; }
-    .project-links a { margin-right: 18px; font-weight: 650; }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 45px;
-    }
-    .detail { margin-bottom: 24px; }
-    .detail strong { display: block; margin-bottom: 5px; }
-    .detail span { color: var(--muted); }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 30px 0;
-      color: var(--muted);
-      font-size: .85rem;
-    }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    @media (max-width: 700px) {
-      .hero { padding: 70px 0; }
-      .grid, .about-grid { grid-template-columns: 1fr; }
-      .card { padding: 21px; }
-      section { padding: 48px 0; }
-      nav { gap: 14px; }
-    }
-  
-.contributions {width:100%; border-collapse:collapse; table-layout:fixed; font-size:.85rem;}
-.contributions caption {text-align:left;color:var(--muted);padding-bottom:12px;}
-.contributions th,.contributions td {text-align:left;vertical-align:top;padding:12px 8px;border-bottom:1px solid var(--border);overflow-wrap:anywhere;}
-.contributions th {background:var(--surface);color:var(--text);font-size:.8rem;}
-.contributions th:first-child {width:23%;}.contributions th:nth-child(2){width:17%;}
-.contributions small {display:block;color:var(--muted);}.contributions td {color:var(--muted);}.status.merged {color:#4ade80;font-weight:650;}.metadata-note{font-size:.82rem;margin-top:16px;}
-p,a,h1,h2,h3,li {overflow-wrap:anywhere;}
-@media(max-width:900px){.contributions,.contributions tbody,.contributions tr,.contributions td{display:block;width:100%;}.contributions thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}.contributions tr{border:1px solid var(--border);border-radius:8px;background:var(--surface);margin-bottom:12px;padding:10px 14px;}.contributions td{display:grid;grid-template-columns:minmax(85px, 30%) minmax(0,1fr);gap:12px;padding:7px 0;border:0;}.contributions td::before{content:attr(data-label);font-weight:600;color:var(--text);}.contributions td small{grid-column:2;}.contributions caption{display:block;}.contributions td:first-child{border-bottom:1px solid var(--border);padding-bottom:12px;}}
-@media(max-width:480px){.container{width:calc(100% - 32px);}.nav{padding:12px 0;}.hero{padding:44px 0;}h1{font-size:2rem;}nav a{display:inline-flex;align-items:center;min-height:44px;}.actions .button{width:100%;text-align:center;}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+/* ========================================
+   1. Design Variables
+   ======================================== */
+
+:root {
+  --bg: #0b1220;
+  --surface: #121d30;
+  --border: #263449;
+  --text: #f1f5f9;
+  --muted: #a6b5c8;
+  --accent: #7dd3fc;
+  --success: #4ade80;
+  --max: 1060px;
+}
+
+
+/* ========================================
+   2. Global Styles
+   ======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.7 system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+p,
+a,
+h1,
+h2,
+h3,
+li {
+  overflow-wrap: anywhere;
+}
+
+.container {
+  width: min(calc(100% - 40px), var(--max));
+  margin: auto;
+}
+
+
+/* ========================================
+   3. Navigation
+   ======================================== */
+
+header {
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.brand {
+  font-weight: 750;
+  color: var(--text);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+nav a:hover {
+  color: var(--text);
+}
+
+
+/* ========================================
+   4. Hero Section
+   ======================================== */
+
+.hero {
+  padding: 100px 0 90px;
+  max-width: 790px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+
+/* ========================================
+   5. Typography
+   ======================================== */
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.4rem);
+  letter-spacing: -0.045em;
+  margin: 18px 0 22px;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: -0.025em;
+  margin: 0 0 14px;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+.lead {
+  font-size: 1.13rem;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+
+/* ========================================
+   6. Buttons and Actions
+   ======================================== */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.button {
+  display: inline-block;
+  padding: 11px 19px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+.button.primary {
+  background: var(--accent);
+  color: #082033;
+  border-color: var(--accent);
+}
+
+.button:hover {
+  text-decoration: none;
+  filter: brightness(1.1);
+}
+
+
+/* ========================================
+   7. General Section Layout
+   ======================================== */
+
+section {
+  padding: 65px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: 720px;
+  margin-bottom: 30px;
+}
+
+
+/* ========================================
+   8. Open-Source Contributions
+   ======================================== */
+
+/* Table container */
+
+.contribution-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* Main contribution table */
+
+.contributions {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+
+/* Table caption */
+
+.contributions caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: 12px;
+  font-size: 0.85rem;
+}
+
+
+/* Shared header and cell styles */
+
+.contributions th,
+.contributions td {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+
+/* Column headers */
+
+.contributions th {
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+
+/* Column 1: Contribution */
+
+.contributions th:nth-child(1) {
+  width: 28%;
+}
+
+
+/* Column 2: Repository */
+
+.contributions th:nth-child(2) {
+  width: 19%;
+}
+
+
+/* Column 3: Type */
+
+.contributions th:nth-child(3) {
+  width: 13%;
+}
+
+
+/* Column 4: Reviewer */
+
+.contributions th:nth-child(4) {
+  width: 10%;
+}
+
+
+/* Column 5: Merged by */
+
+.contributions th:nth-child(5) {
+  width: 10%;
+}
+
+
+/* Column 6: Status */
+
+.contributions th:nth-child(6) {
+  width: 9%;
+}
+
+
+/* Column 7: Merge date */
+
+.contributions th:nth-child(7) {
+  width: 11%;
+}
+
+
+/* Table body */
+
+.contributions td {
+  color: var(--muted);
+}
+
+
+/* Contribution title */
+
+.contributions td:first-child a {
+  font-weight: 600;
+}
+
+
+/* Pull request number */
+
+.contributions small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+
+/* Row hover effect */
+
+.contributions tbody tr:hover {
+  background: var(--surface);
+}
+
+
+/* Merge date */
+
+.contributions time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+
+/* Contribution status */
+
+.status {
+  display: inline-block;
+  font-weight: 600;
+}
+
+.status.merged {
+  color: var(--success);
+}
+
+
+/* Contribution metadata explanation */
+
+.metadata-note {
+  font-size: 0.82rem;
+  margin-top: 16px;
+}
+
+
+/* ========================================
+   9. Engineering Projects
+   ======================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 26px;
+  min-width: 0;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+
+/* Technology tags */
+
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin: 0 5px 7px 0;
+}
+
+
+/* Project repository links */
+
+.project-links {
+  margin-top: 20px;
+}
+
+.project-links a {
+  margin-right: 18px;
+  font-weight: 650;
+}
+
+
+/* ========================================
+   10. Legacy Contribution Lists
+   ======================================== */
+
+/*
+   Retained for compatibility with any existing
+   contribution lists on other pages.
+*/
+
+.pr-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+
+.pr-list li {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.pr-list a {
+  font-weight: 600;
+}
+
+.pr-list small {
+  display: block;
+  color: var(--muted);
+}
+
+
+/* ========================================
+   11. Background and About Section
+   ======================================== */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 45px;
+}
+
+.detail {
+  margin-bottom: 24px;
+}
+
+.detail strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.detail span {
+  color: var(--muted);
+}
+
+
+/* ========================================
+   12. Footer
+   ======================================== */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+
+/* ========================================
+   13. Responsive Design — Tablets
+   ======================================== */
+
+@media (max-width: 900px) {
+
+  /*
+     Convert the contribution table into
+     vertically stacked contribution records.
+  */
+
+  .contributions,
+  .contributions tbody,
+  .contributions tr {
+    display: block;
+    width: 100%;
+  }
+
+
+  /* Hide the desktop header visually */
+
+  .contributions thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+
+  /* Display each contribution as a record */
+
+  .contributions tbody tr {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    padding: 14px 18px;
+  }
+
+
+  /* Display each field as label and value */
+
+  .contributions td {
+    display: grid;
+    grid-template-columns: minmax(85px, 30%) minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 4px;
+    width: 100%;
+    padding: 7px 0;
+    border: 0;
+  }
+
+
+  /* Generate labels from HTML data-label attributes */
+
+  .contributions td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text);
+    grid-column: 1;
+  }
+
+
+  /* Align contribution values */
+
+  .contributions td > a,
+  .contributions td > span,
+  .contributions td > time,
+  .contributions td > small {
+    grid-column: 2;
+  }
+
+
+  /* Pull request number */
+
+  .contributions td small {
+    margin-top: 0;
+  }
+
+
+  /* Separate the contribution title */
+
+  .contributions td:first-child {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 5px;
+  }
+
+
+  /* Allow dates to wrap on narrow screens */
+
+  .contributions time {
+    white-space: normal;
+  }
+
+
+  .contributions caption {
+    display: block;
+  }
+}
+
+
+/* ========================================
+   14. Responsive Design — Mobile
+   ======================================== */
+
+@media (max-width: 700px) {
+
+  .hero {
+    padding: 70px 0;
+  }
+
+  .grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid {
+    gap: 24px;
+  }
+
+  .card {
+    padding: 21px;
+  }
+
+  section {
+    padding: 48px 0;
+  }
+
+  nav {
+    gap: 14px;
+  }
+}
+
+
+/* ========================================
+   15. Responsive Design — Small Phones
+   ======================================== */
+
+@media (max-width: 480px) {
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .nav {
+    padding: 12px 0;
+  }
+
+  .hero {
+    padding: 44px 0;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .actions .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .contributions tbody tr {
+    padding: 12px;
+  }
+
+  .contributions td {
+    grid-template-columns: minmax(85px, 35%) minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+}
+
+
+/* ========================================
+   16. Accessibility
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+}
